@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfis Públicos e Privados</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero-card">
+        <p class="eyebrow">Projeto em Node</p>
+        <h1>PersonaLock</h1>
+        <p class="lead">
+          As informações públicas aparecem para todos. As privadas ficam protegidas
+          até o utilizador passar por uma validação facial simulada.
+        </p>
+      </header>
+
+      <section class="grid two-columns">
+        <article class="panel">
+          <h2>Novo perfil</h2>
+          <p class="muted">Escolha, campo a campo, se cada dado é público ou privado.</p>
+          <p class="muted">É necessário adicionar uma foto da cara no formulário para depois comparar no reconhecimento facial e revelar os dados privados.</p>
+          <form id="profile-form" class="profile-form">
+            <label>Nome
+              <input name="name" required />
+            </label>
+            <label>Idade
+              <input name="age" type="number" min="1" required />
+            </label>
+            <label>Cidade
+              <input name="city" required />
+            </label>
+            <label>Email
+              <input name="email" type="email" />
+            </label>
+            <label>Função
+              <input name="role" />
+            </label>
+            <label>Biografia
+              <textarea name="bio" rows="3"></textarea>
+            </label>
+
+            <div class="upload-box">
+              <strong>Tirar uma foto da cara</strong>
+              <p class="muted">Use a câmera para capturar a foto obrigatória que será usada para comparar o rosto e mostrar os dados privados.</p>
+              <button id="start-camera" class="secondary-btn" type="button">Ligar câmera</button>
+              <button id="capture-photo" class="primary-btn" type="button" disabled>Capturar foto</button>
+              <button id="stop-camera" class="secondary-btn" type="button" disabled>Desligar câmera</button>
+              <div class="camera-stage">
+                <video id="camera-stream" autoplay playsinline muted></video>
+                <img id="face-preview" class="face-preview" alt="Pré-visualização da foto capturada" />
+              </div>
+              <canvas id="camera-canvas" hidden></canvas>
+            </div>
+
+            <div class="visibility-grid">
+              <h3>Visibilidade</h3>
+              <div class="visibility-row">
+                <span>Nome</span>
+                <select name="visibility-name"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+              <div class="visibility-row">
+                <span>Idade</span>
+                <select name="visibility-age"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+              <div class="visibility-row">
+                <span>Cidade</span>
+                <select name="visibility-city"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+              <div class="visibility-row">
+                <span>Email</span>
+                <select name="visibility-email"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+              <div class="visibility-row">
+                <span>Função</span>
+                <select name="visibility-role"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+              <div class="visibility-row">
+                <span>Biografia</span>
+                <select name="visibility-bio"><option value="public">Público</option><option value="private">Privado</option></select>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Adicionar perfil</button>
+          </form>
+          <p id="form-message" class="message" aria-live="polite"></p>
+        </article>
+
+        <article class="panel">
+          <h2>Perfis disponíveis</h2>
+          <p class="muted">Clique em “Validar rosto” para desbloquear os campos privados.</p>
+          <div id="profile-list" class="profile-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

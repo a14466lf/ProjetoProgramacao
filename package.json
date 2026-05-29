@@ -1,0 +1,12 @@
+{
+  "name": "perfil-publico-privado",
+  "version": "1.0.0",
+  "description": "Aplicação Node para perfis públicos e privados com simulação de reconhecimento facial",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
